@@ -2,9 +2,11 @@
 
 import { MinusIcon, PlusIcon } from "lucide-react";
 import { useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
-
+import { addProductToCart } from "@/actions/add-cart-product";
 import AddToCartButton from "./add-to-cart-button";
 
 interface ProductActionsProps {
@@ -13,6 +15,22 @@ interface ProductActionsProps {
 
 const ProductActions = ({ productVariantId }: ProductActionsProps) => {
   const [quantity, setQuantity] = useState(1);
+  const queryClient = useQueryClient();
+  const router = useRouter();
+
+  // Mutação para "Comprar agora"
+  const { mutate, isPending } = useMutation({
+    mutationKey: ["buyNow", productVariantId, quantity],
+    mutationFn: () =>
+      addProductToCart({
+        productVariantId,
+        quantity,
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["cart"] });
+      router.push("/cart/identification"); // 👉 redireciona direto para checkout
+    },
+  });
 
   const handleDecrement = () => {
     setQuantity((prev) => (prev > 1 ? prev - 1 : prev));
@@ -38,13 +56,22 @@ const ProductActions = ({ productVariantId }: ProductActionsProps) => {
           </div>
         </div>
       </div>
+
       <div className="flex flex-col space-y-4 px-5">
+        {/* Botão normal de adicionar */}
         <AddToCartButton
           productVariantId={productVariantId}
           quantity={quantity}
         />
-        <Button className="rounded-full" size="lg">
-          Comprar agora
+
+        {/* Botão comprar agora */}
+        <Button
+          className="rounded-full"
+          size="lg"
+          disabled={isPending}
+          onClick={() => mutate()}
+        >
+          {isPending ? "Processando..." : "Comprar agora"}
         </Button>
       </div>
     </>
