@@ -1,12 +1,13 @@
 "use client";
 
-import { MinusIcon, PlusIcon } from "lucide-react";
-import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { MinusIcon, PlusIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 
-import { Button } from "@/components/ui/button";
 import { addProductToCart } from "@/actions/add-cart-product";
+import { Button } from "@/components/ui/button";
+
 import AddToCartButton from "./add-to-cart-button";
 
 interface ProductActionsProps {
