@@ -30,7 +30,7 @@ const CategoryPage = async ({ params }: CategoryPageProps) => {
       <Header />
       <main className="desktop-container space-y-8 py-8">
         <h2 className="text-3xl font-semibold">{category.name}</h2>
-        <div className="grid grid-cols-4 gap-x-6 gap-y-10 xl:grid-cols-5">
+        <div className="grid grid-cols-4 gap-x-3 gap-y-10">
           {products.map((product) => (
             <ProductItem
               key={product.id}

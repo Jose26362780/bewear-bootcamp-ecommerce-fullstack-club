@@ -65,12 +65,13 @@ const Orders = ({ orders }: OrdersProps) => {
                       key={product.id}
                     >
                       <div className="flex items-center gap-4">
+                        {/* Figma UI Desktop (Orders): thumb 96x96, rounded-12 */}
                         <Image
                           src={product.imageUrl}
                           alt={product.productName}
-                          width={78}
-                          height={78}
-                          className="rounded-lg"
+                          width={96}
+                          height={96}
+                          className="rounded-xl bg-[#eff1f3] object-cover"
                         />
                         <div className="flex flex-col gap-1">
                           <p className="text-sm font-semibold">

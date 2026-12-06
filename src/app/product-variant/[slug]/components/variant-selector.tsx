@@ -24,12 +24,13 @@ const VariantSelector = ({
               : ""
           }
         >
+          {/* Figma UI Desktop: thumbs de variante 68x68, rounded-12 */}
           <Image
-            width={80}
-            height={80}
+            width={68}
+            height={68}
             src={variant.imageUrl}
             alt={variant.name}
-            className="rounded-xl"
+            className="rounded-xl bg-[#eff1f3] object-cover"
           />
         </Link>
       ))}

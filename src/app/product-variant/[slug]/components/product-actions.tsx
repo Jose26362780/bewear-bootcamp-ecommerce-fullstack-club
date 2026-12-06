@@ -44,7 +44,7 @@ const ProductActions = ({ productVariantId }: ProductActionsProps) => {
     <>
       <div className="space-y-4">
         <h3 className="font-medium">Quantidade</h3>
-        <div className="flex w-[120px] items-center justify-between rounded-lg border">
+        <div className="flex h-[52px] w-[158px] items-center justify-between rounded-lg border">
           <Button size="icon" variant="ghost" onClick={handleDecrement}>
             <MinusIcon />
           </Button>
@@ -55,7 +55,7 @@ const ProductActions = ({ productVariantId }: ProductActionsProps) => {
         </div>
       </div>
 
-      <div className="flex gap-4 [&>*]:flex-1">
+      <div className="flex gap-3 [&>*]:flex-1">
         {/* Botão normal de adicionar */}
         <AddToCartButton
           productVariantId={productVariantId}
@@ -64,7 +64,7 @@ const ProductActions = ({ productVariantId }: ProductActionsProps) => {
 
         {/* Botão comprar agora */}
         <Button
-          className="rounded-full"
+          className="h-[51px] rounded-full"
           size="lg"
           disabled={isPending}
           onClick={() => mutate()}

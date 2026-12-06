@@ -41,15 +41,16 @@ const ProductVariantPage = async ({ params }: ProductVariantPageProps) => {
     <>
       <Header />
       <main className="desktop-container space-y-14 py-8">
-        <div className="grid grid-cols-2 items-start gap-12">
+        {/* Figma UI Desktop: galeria 780px (imagem 700x700) + infos 536px, gap 36 */}
+        <div className="grid grid-cols-[1.45fr_1fr] items-start gap-9">
           <div className="sticky top-24">
             <Image
               src={productVariant.imageUrl}
               alt={productVariant.name}
-              sizes="592px"
+              sizes="700px"
               height={0}
               width={0}
-              className="h-auto w-full rounded-3xl object-cover"
+              className="aspect-square h-auto w-full rounded-[24px] bg-[#eff1f3] object-cover"
             />
           </div>
 

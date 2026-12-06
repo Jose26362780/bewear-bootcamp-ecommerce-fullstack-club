@@ -13,9 +13,9 @@ interface ProductListProps {
 
 const ProductList = ({ title, products }: ProductListProps) => {
   return (
-    <section className="desktop-container space-y-6">
+    <section className="desktop-container space-y-9">
       <h3 className="text-2xl font-semibold">{title}</h3>
-      <div className="grid grid-cols-4 gap-x-6 gap-y-10 xl:grid-cols-5">
+      <div className="grid grid-cols-4 gap-x-3 gap-y-10">
         {products.map((product) => (
           <ProductItem key={product.id} product={product} />
         ))}

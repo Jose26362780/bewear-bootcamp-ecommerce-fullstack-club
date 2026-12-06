@@ -126,8 +126,9 @@
 }
 
 @layer components {
-  /* Container central padrão do layout desktop */
+  /* Container central padrão do layout desktop.
+     Segue o frame do Figma (1440px com 44px de margem = 1352px de conteúdo). */
   .desktop-container {
-    @apply mx-auto w-full max-w-[1280px] px-8;
+    @apply mx-auto w-full max-w-[1440px] px-11;
   }
 }

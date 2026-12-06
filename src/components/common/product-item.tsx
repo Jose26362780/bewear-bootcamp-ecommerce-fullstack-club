@@ -17,15 +17,16 @@ const ProductItem = ({ product, textContainerClassName }: ProductItemProps) => {
   return (
     <Link
       href={`/product-variant/${firstVariant.slug}`}
-      className="flex flex-col gap-4"
+      className="flex flex-col gap-6"
     >
+      {/* Figma UI Desktop: imagem do card 329x400 (object-cover, rounded-24) */}
       <Image
         src={firstVariant.imageUrl}
         alt={firstVariant.name}
-        sizes="(min-width: 1280px) 230px, 280px"
+        sizes="(max-width: 1439px) 25vw, 329px"
         height={0}
         width={0}
-        className="aspect-square h-auto w-full rounded-3xl object-cover"
+        className="aspect-[329/400] h-auto w-full rounded-[24px] bg-[#eff1f3] object-cover"
       />
       <div
         className={cn("flex w-full flex-col gap-1", textContainerClassName)}

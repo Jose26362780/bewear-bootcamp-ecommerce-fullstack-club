@@ -29,7 +29,7 @@ const AddToCartButton = ({
   });
   return (
     <Button
-      className="rounded-full"
+      className="h-[51px] rounded-full"
       size="lg"
       variant="outline"
       disabled={isPending}

@@ -59,12 +59,13 @@ const CartItem = ({
   return (
     <div className="flex items-center justify-between">
       <div className="flex items-center gap-4">
+        {/* Figma UI Desktop (Bag): thumb 96x96, rounded-12 */}
         <Image
           src={productVariantImageUrl}
           alt={productVariantName}
-          width={78}
-          height={78}
-          className="rounded-lg"
+          width={96}
+          height={96}
+          className="rounded-xl bg-[#eff1f3] object-cover"
         />
         <div className="flex flex-col gap-1">
           <p className="text-sm font-semibold">{productName}</p>
