@@ -1,83 +1,92 @@
 "use client";
 
-import { LogInIcon, LogOutIcon } from "lucide-react";
+import { LogOutIcon, SearchIcon, UserRoundIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+import { useCategories } from "@/hooks/queries/use-categories";
 import { authClient } from "@/lib/auth-client";
 
-import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Button } from "../ui/button";
 import { Cart } from "./cart";
 
+const fallbackCategories = [
+  { name: "Camisetas", slug: "camisetas" },
+  { name: "Bermuda & Shorts", slug: "bermuda-shorts" },
+  { name: "Calças", slug: "calcas" },
+  { name: "Jaquetas & Moletons", slug: "jaquetas-moletons" },
+  { name: "Tênis", slug: "tenis" },
+  { name: "Acessórios", slug: "acessorios" },
+];
+
 export const Header = () => {
   const { data: session } = authClient.useSession();
+  const { data: categories } = useCategories();
+  const navCategories =
+    categories && categories.length > 0 ? categories : fallbackCategories;
+  const firstName = session?.user?.name?.split(" ")?.[0];
+
   return (
-    <header className="bg-background sticky top-0 z-40 border-b">
-      <div className="desktop-container flex h-[72px] items-center justify-between gap-8">
-        <div className="flex items-center gap-10">
-          <Link href="/">
-            <Image src="/logo.svg" alt="BEWEAR" width={110} height={28.8} />
-          </Link>
-
-          <nav className="flex items-center gap-6">
-            <Link
-              href="/"
-              className="hover:text-primary text-sm font-medium transition-colors"
-            >
-              Início
-            </Link>
-            <Link
-              href="/my-orders"
-              className="hover:text-primary text-sm font-medium transition-colors"
-            >
-              Meus pedidos
-            </Link>
-          </nav>
-        </div>
-
-        <div className="flex items-center gap-3">
+    <header className="bg-background sticky top-0 z-40">
+      <div className="desktop-container">
+        <div className="relative flex h-16 items-center justify-between">
           {session?.user ? (
-            <>
-              <div className="flex items-center gap-3">
-                <Avatar>
-                  <AvatarImage
-                    src={session?.user?.image as string | undefined}
-                  />
-                  <AvatarFallback>
-                    {session?.user?.name?.split(" ")?.[0]?.[0]}
-                    {session?.user?.name?.split(" ")?.[1]?.[0]}
-                  </AvatarFallback>
-                </Avatar>
-
-                <div>
-                  <h3 className="text-sm font-semibold">
-                    {session?.user?.name}
-                  </h3>
-                  <span className="text-muted-foreground block text-xs">
-                    {session?.user?.email}
-                  </span>
-                </div>
-              </div>
+            <div className="flex items-center gap-2">
+              <span className="flex items-center gap-2 text-sm font-semibold">
+                <UserRoundIcon className="size-5" />
+                Olá, {firstName}!
+              </span>
               <Button
-                variant="outline"
+                variant="ghost"
                 size="icon"
-                onClick={() => authClient.signOut()}
+                className="size-8"
                 title="Sair"
+                onClick={() => authClient.signOut()}
               >
                 <LogOutIcon />
               </Button>
-            </>
+            </div>
           ) : (
-            <Button asChild variant="outline">
-              <Link href="/authentication">
-                <LogInIcon />
-                Entrar
-              </Link>
-            </Button>
+            <Link
+              href="/authentication"
+              className="flex items-center gap-2 text-sm font-semibold transition-colors hover:text-primary"
+            >
+              <UserRoundIcon className="size-5" />
+              Olá! Faça seu login
+            </Link>
           )}
-          <Cart />
+
+          <Link
+            href="/"
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+          >
+            <Image src="/logo.svg" alt="BEWEAR" width={110} height={28.8} />
+          </Link>
+
+          <div className="flex items-center gap-2">
+            <Button
+              variant="ghost"
+              size="icon"
+              title="Buscar"
+              aria-label="Buscar"
+            >
+              <SearchIcon />
+            </Button>
+            <Cart />
+          </div>
         </div>
+
+        <nav className="flex items-center justify-center gap-12 pb-4">
+          {navCategories.map((category) => (
+            <Link
+              key={category.slug}
+              href={`/category/${category.slug}`}
+              className="text-foreground/70 text-sm font-medium transition-colors hover:text-black"
+            >
+              {category.name}
+            </Link>
+          ))}
+        </nav>
       </div>
     </header>
   );
