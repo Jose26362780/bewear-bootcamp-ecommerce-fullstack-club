@@ -1,0 +1,22 @@
+# Postgres local para desenvolvimento (opcional, alternativo ao Neon).
+# Uso:
+#   docker compose up -d db
+#   npx drizzle-kit migrate
+#   npx tsx src/db/seed.ts
+#   npm run dev
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: bewear-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: bewear
+      POSTGRES_PASSWORD: bewear
+      POSTGRES_DB: bewear
+    ports:
+      - "5432:5432"
+    volumes:
+      - bewear-db-data:/var/lib/postgresql/data
+
+volumes:
+  bewear-db-data:

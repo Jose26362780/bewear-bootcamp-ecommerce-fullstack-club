@@ -42,22 +42,20 @@ const ProductActions = ({ productVariantId }: ProductActionsProps) => {
 
   return (
     <>
-      <div className="px-5">
-        <div className="space-y-4">
-          <h3 className="font-medium">Quantidade</h3>
-          <div className="flex w-[100px] items-center justify-between rounded-lg border">
-            <Button size="icon" variant="ghost" onClick={handleDecrement}>
-              <MinusIcon />
-            </Button>
-            <p>{quantity}</p>
-            <Button size="icon" variant="ghost" onClick={handleIncrement}>
-              <PlusIcon />
-            </Button>
-          </div>
+      <div className="space-y-4">
+        <h3 className="font-medium">Quantidade</h3>
+        <div className="flex w-[120px] items-center justify-between rounded-lg border">
+          <Button size="icon" variant="ghost" onClick={handleDecrement}>
+            <MinusIcon />
+          </Button>
+          <p>{quantity}</p>
+          <Button size="icon" variant="ghost" onClick={handleIncrement}>
+            <PlusIcon />
+          </Button>
         </div>
       </div>
 
-      <div className="flex flex-col space-y-4 px-5">
+      <div className="flex gap-4 [&>*]:flex-1">
         {/* Botão normal de adicionar */}
         <AddToCartButton
           productVariantId={productVariantId}

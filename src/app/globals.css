@@ -119,5 +119,15 @@
 
   body {
     @apply bg-background text-foreground;
+    /* Desktop-only: layout pensado para telas >= 1024px.
+       Abaixo disso a página mantém o layout desktop com scroll horizontal. */
+    min-width: 1024px;
   }
-} 
+}
+
+@layer components {
+  /* Container central padrão do layout desktop */
+  .desktop-container {
+    @apply mx-auto w-full max-w-[1280px] px-8;
+  }
+}

@@ -25,38 +25,38 @@ const Home = async () => {
   return (
     <>
       <Header />
-      <div className="space-y-6">
-        <div className="px-5">
+      <main className="space-y-12 py-8">
+        <div className="desktop-container">
           <Image
             src="/banner-01.png"
             alt="Leve uma vida com estilo"
             height={0}
             width={0}
-            sizes="100vw"
-            className="h-auto w-full"
+            sizes="1216px"
+            className="h-auto w-full rounded-3xl object-cover"
           />
         </div>
 
         <ProductList products={products} title="Mais vendidos" />
 
-        <div className="px-5">
+        <div className="desktop-container">
           <CategorySelector categories={categories} />
         </div>
 
-        <div className="px-5">
+        <div className="desktop-container">
           <Image
             src="/banner-02.png"
             alt="Leve uma vida com estilo"
             height={0}
             width={0}
-            sizes="100vw"
-            className="h-auto w-full"
+            sizes="1216px"
+            className="h-auto w-full rounded-3xl object-cover"
           />
         </div>
 
         <ProductList products={newlyCreatedProducts} title="Novos produtos" />
-        <Footer />
-      </div>
+      </main>
+      <Footer />
     </>
   );
 };

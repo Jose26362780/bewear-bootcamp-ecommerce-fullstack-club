@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 import { notFound } from "next/navigation";
 
+import Footer from "@/components/common/footer";
 import { Header } from "@/components/common/header";
 import ProductItem from "@/components/common/product-item";
 import { db } from "@/db";
@@ -27,9 +28,9 @@ const CategoryPage = async ({ params }: CategoryPageProps) => {
   return (
     <>
       <Header />
-      <div className="space-y-6 px-5">
-        <h2 className="text-xl font-semibold">{category.name}</h2>
-        <div className="grid grid-cols-2 gap-4">
+      <main className="desktop-container space-y-8 py-8">
+        <h2 className="text-3xl font-semibold">{category.name}</h2>
+        <div className="grid grid-cols-4 gap-x-6 gap-y-10 xl:grid-cols-5">
           {products.map((product) => (
             <ProductItem
               key={product.id}
@@ -38,7 +39,8 @@ const CategoryPage = async ({ params }: CategoryPageProps) => {
             />
           ))}
         </div>
-      </div>
+      </main>
+      <Footer />
     </>
   );
 };

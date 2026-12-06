@@ -40,48 +40,49 @@ const ProductVariantPage = async ({ params }: ProductVariantPageProps) => {
   return (
     <>
       <Header />
-      <div className="flex flex-col space-y-6">
-        <Image
-          src={productVariant.imageUrl}
-          alt={productVariant.name}
-          sizes="100vw"
-          height={0}
-          width={0}
-          className="h-auto w-full object-cover"
-        />
+      <main className="desktop-container space-y-14 py-8">
+        <div className="grid grid-cols-2 items-start gap-12">
+          <div className="sticky top-24">
+            <Image
+              src={productVariant.imageUrl}
+              alt={productVariant.name}
+              sizes="592px"
+              height={0}
+              width={0}
+              className="h-auto w-full rounded-3xl object-cover"
+            />
+          </div>
 
-        <div className="px-5">
-          <VariantSelector
-            selectedVariantSlug={productVariant.slug}
-            variants={productVariant.product.variants}
-          />
-        </div>
+          <div className="flex flex-col space-y-6">
+            <div className="space-y-1">
+              {/* DESCRIÇÃO */}
+              <h2 className="text-3xl font-semibold">
+                {productVariant.product.name}
+              </h2>
+              <h3 className="text-muted-foreground text-base">
+                {productVariant.name}
+              </h3>
+              <h3 className="pt-2 text-2xl font-semibold">
+                {formatCentsToBRL(productVariant.priceInCents)}
+              </h3>
+            </div>
 
-        <div className="px-5">
-          {/* DESCRIÇÃO */}
-          <h2 className="text-lg font-semibold">
-            {productVariant.product.name}
-          </h2>
-          <h3 className="text-muted-foreground text-sm">
-            {productVariant.name}
-          </h3>
-          <h3 className="text-lg font-semibold">
-            {formatCentsToBRL(productVariant.priceInCents)}
-          </h3>
-        </div>
+            <VariantSelector
+              selectedVariantSlug={productVariant.slug}
+              variants={productVariant.product.variants}
+            />
 
-        <ProductActions productVariantId={productVariant.id} />
+            <ProductActions productVariantId={productVariant.id} />
 
-        <div className="px-5">
-          <p className="text-shadow-amber-600">
-            {productVariant.product.description}
-          </p>
+            <p className="text-muted-foreground leading-relaxed">
+              {productVariant.product.description}
+            </p>
+          </div>
         </div>
 
         <ProductList title="Talvez você goste" products={likelyProducts} />
-
-        <Footer />
-      </div>
+      </main>
+      <Footer />
     </>
   );
 };

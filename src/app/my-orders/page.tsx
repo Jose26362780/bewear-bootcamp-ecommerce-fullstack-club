@@ -34,8 +34,10 @@ const MyOrdersPage = async () => {
   return (
     <>
       <Header />
-      <div className="px-5">
-        <Orders
+      <main className="desktop-container py-8">
+        <div className="mx-auto w-full max-w-[900px] space-y-6">
+          <h2 className="text-3xl font-semibold">Meus pedidos</h2>
+          <Orders
           orders={orders.map((order) => ({
             id: order.id,
             totalPriceInCents: order.totalPriceInCents,
@@ -50,8 +52,9 @@ const MyOrdersPage = async () => {
               quantity: item.quantity,
             })),
           }))}
-        />
-      </div>
+          />
+        </div>
+      </main>
     </>
   );
 };

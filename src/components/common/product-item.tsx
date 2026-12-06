@@ -22,22 +22,19 @@ const ProductItem = ({ product, textContainerClassName }: ProductItemProps) => {
       <Image
         src={firstVariant.imageUrl}
         alt={firstVariant.name}
-        sizes="100vw"
+        sizes="(min-width: 1280px) 230px, 280px"
         height={0}
         width={0}
-        className="h-auto w-full rounded-3xl"
+        className="aspect-square h-auto w-full rounded-3xl object-cover"
       />
       <div
-        className={cn(
-          "flex max-w-[200px] flex-col gap-1",
-          textContainerClassName,
-        )}
+        className={cn("flex w-full flex-col gap-1", textContainerClassName)}
       >
-        <p className="truncate text-sm font-medium">{product.name}</p>
-        <p className="text-muted-foreground truncate text-xs font-medium">
+        <p className="truncate text-base font-medium">{product.name}</p>
+        <p className="text-muted-foreground truncate text-sm font-medium">
           {product.description}
         </p>
-        <p className="truncate text-sm font-semibold">
+        <p className="truncate text-base font-semibold">
           {formatCentsToBRL(firstVariant.priceInCents)}
         </p>
       </div>

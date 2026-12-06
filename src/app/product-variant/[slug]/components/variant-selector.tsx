@@ -25,8 +25,8 @@ const VariantSelector = ({
           }
         >
           <Image
-            width={68}
-            height={68}
+            width={80}
+            height={80}
             src={variant.imageUrl}
             alt={variant.name}
             className="rounded-xl"
